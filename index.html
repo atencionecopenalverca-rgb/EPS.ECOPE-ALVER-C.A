@@ -31,7 +31,7 @@
         /* Flotación Continua */
         @keyframes float {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-8px); }
             100% { transform: translateY(0px); }
         }
         .floating { animation: float 4s ease-in-out infinite; }
@@ -74,6 +74,33 @@
         }
         .gallery-item:hover .gallery-text { bottom: 0; }
 
+        /* Galería de Actividades */
+        .activity-photo {
+            overflow: hidden;
+            border-radius: 1.25rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .activity-photo img {
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .activity-photo:hover img {
+            transform: scale(1.08);
+        }
+        .activity-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 78, 59, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .activity-photo:hover .activity-overlay {
+            opacity: 1;
+        }
+
         /* Iconos de Sugerencia Modernos */
         .action-icon-card {
             background: rgba(255, 255, 255, 0.05);
@@ -87,7 +114,7 @@
             border-color: rgba(16, 185, 129, 0.5);
         }
 
-        /* Chatbot Modernizado */
+        /* Chatbot EcoMingo */
         #chatbot-container {
             display: none;
             transform: translateY(20px) scale(0.95);
@@ -108,15 +135,16 @@
             color: #047857;
             padding: 8px 12px;
             margin-top: 6px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.2s;
             cursor: pointer;
         }
         .chat-btn-quick:hover {
             background: #10b981;
             color: white;
+            transform: translateX(3px);
         }
         .typing-indicator span {
             display: inline-block;
@@ -166,22 +194,20 @@
     <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
-                <!-- Logo Eco Peñalver -->
                 <div class="flex-shrink-0 flex items-center gap-3">
                     <img src="logoecopeñalver.jpg" alt="Logo Eco Peñalver" class="h-12 object-contain bg-transparent">
                 </div>
                 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-6 items-center">
+                <div class="hidden md:flex space-x-5 items-center">
                     <a href="#inicio" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Inicio</a>
                     <a href="#quienes-somos" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Quiénes Somos</a>
                     <a href="#acciones" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Sugerencias</a>
+                    <a href="#actividades" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Actividades</a>
                     <a href="#rutas" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Rutas</a>
                     <a href="#simulador" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Simulador</a>
-                    <a href="#contacto" class="bg-emerald-600 text-white px-6 py-2 rounded-full font-bold hover:bg-emerald-700 transition shadow-lg hover:shadow-emerald-500/30 transform hover:-translate-y-0.5">Solicitudes</a>
+                    <a href="#contacto" class="bg-emerald-600 text-white px-5 py-2 rounded-full font-bold hover:bg-emerald-700 transition shadow-lg hover:shadow-emerald-500/30 transform hover:-translate-y-0.5">Solicitudes</a>
                 </div>
 
-                <!-- Logo Alcaldía -->
                 <div class="flex-shrink-0 flex items-center">
                     <img src="logoalcaldia.jpg" alt="Logo Alcaldía" class="h-12 object-contain bg-transparent">
                 </div>
@@ -210,28 +236,54 @@
         </div>
     </section>
 
-    <!-- SECCIÓN QUIÉNES SOMOS (Ajuste de Blur Reducido para Jannette Calista) -->
-    <section id="quienes-somos" class="relative py-32 overflow-hidden flex items-center justify-center min-h-[80vh]">
-        <!-- Fondo Blur reducido (2px en lugar de 8px) para que se vea a la alcaldesa -->
+    <!-- SECCIÓN QUIÉNES SOMOS + MISIÓN Y VISIÓN (Efecto Glass sobre fondo de Jannette Calista) -->
+    <section id="quienes-somos" class="relative py-28 overflow-hidden flex items-center justify-center min-h-[90vh]">
+        <!-- Fondo Blur reducido para que se vea a la alcaldesa -->
         <div class="absolute inset-0 bg-cover bg-center bg-fixed transform scale-105" style="background-image: url('jannettecalista.jfif'); filter: blur(2px);"></div>
-        <!-- Capa de oscurecimiento ajustada para equilibrio visual -->
-        <div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-emerald-900/60 to-stone-900/80"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-emerald-900/65 to-stone-900/85"></div>
 
-        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
             <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-3"><i class="fa-solid fa-leaf mr-2"></i>Nuestra Identidad</h2>
             <h3 class="text-4xl md:text-6xl font-black text-white mb-10 tracking-tight drop-shadow-lg">
                 ¿Quiénes <span class="text-emerald-400">Somos?</span>
             </h3>
             
-            <!-- Panel de Cristal (Glassmorphism) -->
-            <div class="bg-white/10 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.4)] transform transition hover:-translate-y-2 duration-500">
-                <p class="text-lg md:text-xl text-stone-100 leading-relaxed mb-8 font-light drop-shadow-md">
+            <!-- Panel Principal Glassmorphism -->
+            <div class="bg-white/10 backdrop-blur-md p-8 md:p-10 rounded-[2.5rem] border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.4)] mb-8">
+                <p class="text-lg md:text-xl text-stone-100 leading-relaxed mb-6 font-light drop-shadow-md">
                     La <strong>Empresa de Producción Social Eco Peñalver, C.A. (EPS ECOPEÑALVER, C.A.)</strong> es una organización enfocada en el saneamiento ambiental, la gestión sostenible de desechos sólidos y la promoción de una cultura ecológica fundamentada en la política de las "6 R".
                 </p>
-                <div class="bg-gradient-to-r from-emerald-600/40 to-emerald-800/40 backdrop-blur-md p-8 rounded-3xl border-l-4 border-emerald-400 text-left relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 text-emerald-500/20 text-9xl"><i class="fa-solid fa-quote-right"></i></div>
-                    <p class="relative z-10 text-white font-medium text-lg md:text-xl leading-relaxed drop-shadow-sm">
+                <div class="bg-gradient-to-r from-emerald-600/40 to-emerald-800/40 backdrop-blur-md p-6 md:p-8 rounded-3xl border-l-4 border-emerald-400 text-left relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 text-emerald-500/20 text-9xl"><i class="fa-solid fa-quote-right"></i></div>
+                    <p class="relative z-10 text-white font-medium text-base md:text-lg leading-relaxed drop-shadow-sm">
                         Actualmente, bajo el impulso de la alcaldesa <strong>Jannette Calista</strong>, la institución concentra su capacidad operativa en la ejecución continua de 29 rutas semanales de recolección de aseo urbano, con el propósito de garantizar comunidades limpias, proteger el ecosistema y consolidar un municipio autosustentable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NUEVO: Misión y Visión con Efecto Glass -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-xl hover:bg-white/15 transition duration-300 transform hover:-translate-y-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-12 h-12 rounded-2xl bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </span>
+                        <h4 class="text-2xl font-black text-white tracking-tight">Nuestra Misión</h4>
+                    </div>
+                    <p class="text-stone-100 leading-relaxed font-light text-base md:text-lg">
+                        Somos una empresa de producción social de base solidaria dedicada a gestionar residuos de manera sostenible, transformándolos en recursos que generan valor y contribuyen al desarrollo local. Ofrecemos un servicio ambiental de calidad, respetando estrictas normas de higiene, seguridad y protección al ecosistema.
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-xl hover:bg-white/15 transition duration-300 transform hover:-translate-y-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-12 h-12 rounded-2xl bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                        <h4 class="text-2xl font-black text-white tracking-tight">Nuestra Visión</h4>
+                    </div>
+                    <p class="text-stone-100 leading-relaxed font-light text-base md:text-lg">
+                        Ser referentes en la economía circular mediante la aplicación comprometida de la política de las <strong>6 R</strong> (Reducir, Reutilizar, Reciclar, Recuperar, Reeducar y Reinsertar socialmente), fomentando la conciencia ecológica y la participación ciudadana activa en el Municipio Fernando de Peñalver.
                     </p>
                 </div>
             </div>
@@ -314,6 +366,78 @@
         </div>
     </section>
 
+    <!-- NUEVA SECCIÓN: Actividades Realizadas (Actualización Mensual) -->
+    <section id="actividades" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 fade-in-up">
+                <span class="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-calendar-check"></i> Reporte Mensual de Gestión
+                </span>
+                <h2 class="text-4xl md:text-5xl font-black text-emerald-950 tracking-tight">Actividades Realizadas</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-400 to-emerald-600 mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <!-- Tarjeta de Actividad Destacada del Mes -->
+            <div class="bg-gradient-to-br from-emerald-50 via-white to-stone-50 rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-emerald-100 fade-in-up">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 border-b border-emerald-100 pb-8">
+                    <div>
+                        <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Actividad Destacada del Mes</span>
+                        <h3 class="text-2xl md:text-4xl font-black text-stone-800 mt-1">
+                            Taller de Formación: Tu Guía Ecológica con Ecopeñalver
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-full shadow-sm">U.E. Cecilio Acosta</span>
+                        <span class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-full shadow-sm">U.E. Ezequiel Zamora</span>
+                        <span class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-full shadow-sm">E.U. Cayaurima</span>
+                    </div>
+                </div>
+
+                <p class="text-stone-600 text-lg leading-relaxed mb-10 max-w-4xl">
+                    Llevamos a cabo jornadas de conversatorios educativos en distintas instituciones escolares de nuestro municipio —incluyendo la <strong>U.E. Cecilio Acosta</strong>, la <strong>U.E. Ezequiel Zamora</strong> y la <strong>E.U. Cayaurima</strong>— con el objetivo de sembrar conciencia ambiental en los más jóvenes, enseñando el manejo responsable de los desechos y el valor de aplicar las 6 R en la escuela y el hogar.
+                </p>
+
+                <!-- Galería Interactiva de 6 Fotos (Haz clic para ampliar) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad1.jpg', 'Taller de Formación: Tu Guía Ecológica con Ecopeñalver')">
+                        <img src="actividad1.jpg" alt="Actividad Escolar 1" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad2.jpg', 'Conversatorio en Instituciones Escolares')">
+                        <img src="actividad2.jpg" alt="Actividad Escolar 2" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad3.jpg', 'Participación Estudiantil - Eco Peñalver')">
+                        <img src="actividad3.jpg" alt="Actividad Escolar 3" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad4.jpg', 'Educación Ambiental y Política de las 6 R')">
+                        <img src="actividad4.jpg" alt="Actividad Escolar 4" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad5.jpg', 'Formación Ecológica en Puerto Píritu')">
+                        <img src="actividad5.jpg" alt="Actividad Escolar 5" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad6.jpg', 'Compromiso con el Futuro Verde del Municipio')">
+                        <img src="actividad6.jpg" alt="Actividad Escolar 6" class="w-full h-full object-cover">
+                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                    </div>
+                </div>
+                <p class="text-center text-stone-400 text-xs mt-6"><i class="fa-solid fa-hand-pointer mr-1"></i> Toca cualquier fotografía para verla en pantalla completa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visor de Fotos (Lightbox Modal) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-emerald-400 transition"><i class="fa-solid fa-xmark"></i></button>
+        <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl border-2 border-white/20">
+            <p id="lightbox-caption" class="text-white text-lg font-medium mt-4"></p>
+        </div>
+    </div>
+
     <!-- Mapa Interactivo Dinámico -->
     <section id="rutas" class="py-24 bg-stone-100 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -324,7 +448,6 @@
             </div>
 
             <div class="flex flex-col lg:flex-row gap-8 fade-in-up">
-                <!-- Panel de Botones (Días) -->
                 <div class="lg:w-1/3 flex flex-col gap-3">
                     <button onclick="changeRoute('lunes', this)" class="route-btn w-full text-left px-6 py-4 rounded-2xl font-bold text-lg transition-all duration-300 bg-emerald-600 text-white shadow-lg transform scale-105 border-l-4 border-emerald-300">
                         <i class="fa-solid fa-calendar-day w-8"></i> Lunes
@@ -346,7 +469,6 @@
                     </button>
                 </div>
 
-                <!-- Display Visual del Mapa -->
                 <div class="lg:w-2/3 map-bg rounded-[2rem] shadow-2xl relative overflow-hidden min-h-[400px] border-4 border-white flex items-center justify-center p-4 lg:p-8">
                     <div class="relative z-10 bg-white/90 backdrop-blur-xl p-6 md:p-8 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] max-w-lg w-full transform transition-all duration-500 border border-white" id="route-card">
                         <div class="flex items-center gap-4 mb-5 border-b border-stone-200 pb-4">
@@ -375,9 +497,7 @@
             </div>
 
             <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-white fade-in-up flex flex-col lg:flex-row gap-16 items-center">
-                <!-- Controles -->
                 <div class="w-full lg:w-1/2 space-y-10">
-                    <!-- Control 1 -->
                     <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 transition-transform hover:-translate-y-1 duration-300">
                         <h3 class="text-lg font-bold text-stone-700 mb-4 flex items-center gap-2">
                             <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-box-archive"></i></span>
@@ -390,7 +510,7 @@
                         </div>
                         <div class="text-right text-emerald-600 font-black text-xl"><span id="val-recycle">10</span></div>
                     </div>
-                    <!-- Control 2 -->
+
                     <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 transition-transform hover:-translate-y-1 duration-300">
                         <h3 class="text-lg font-bold text-stone-700 mb-4 flex items-center gap-2">
                             <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bottle-water"></i></span>
@@ -403,7 +523,7 @@
                         </div>
                         <div class="text-right text-blue-600 font-black text-xl"><span id="val-bottles">15</span></div>
                     </div>
-                    <!-- Control 3 -->
+
                     <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 transition-transform hover:-translate-y-1 duration-300">
                         <h3 class="text-lg font-bold text-stone-700 mb-4 flex items-center gap-2">
                             <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span>
@@ -418,7 +538,6 @@
                     </div>
                 </div>
 
-                <!-- Resultados -->
                 <div class="w-full lg:w-1/2">
                     <div class="bg-gradient-to-br from-emerald-600 to-emerald-400 p-8 rounded-[2rem] text-center text-white mb-8 shadow-[0_20px_40px_rgba(16,185,129,0.4)] transform transition hover:scale-105 duration-500">
                         <h3 class="text-emerald-100 font-bold uppercase tracking-widest text-sm mb-2">Tu Nivel de Cultura Ecológica</h3>
@@ -448,7 +567,7 @@
         </div>
     </section>
 
-    <!-- Portal de Solicitudes (Contacto) -->
+    <!-- Portal de Solicitudes (Depurado: sin escombros/ramas ni empleos) -->
     <section id="contacto" class="py-24 bg-stone-900 text-white relative overflow-hidden border-t-8 border-emerald-500">
         <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-emerald-900/40 rounded-full blur-3xl"></div>
@@ -456,7 +575,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 fade-in-up">
             <div class="text-center mb-12">
                 <h2 class="text-4xl font-extrabold text-emerald-400 tracking-tight">Portal de Solicitudes Ciudadanas</h2>
-                <p class="mt-4 text-stone-300 text-lg">Reportes, fallas de recolección, escombros o dudas. Nuestro equipo te contactará directamente.</p>
+                <p class="mt-4 text-stone-300 text-lg">Reportes de fallas de recolección, peticiones comunitarias o sugerencias. Nuestro equipo te contactará directamente.</p>
             </div>
             
             <div class="bg-stone-800/80 backdrop-blur-xl p-8 md:p-12 rounded-3xl shadow-2xl border border-stone-700">
@@ -485,10 +604,8 @@
                             <div class="relative">
                                 <select name="Tipo_Solicitud" required class="w-full px-5 py-4 rounded-xl bg-stone-900/50 border border-stone-600 text-white appearance-none focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
                                     <option value="" disabled selected class="text-stone-500">Seleccione una opción</option>
-                                    <option value="Solicitud Especial (Ramas/Escombros)" class="bg-stone-800">Solicitud Especial (Ramas/Escombros)</option>
                                     <option value="Falla de Recolección (Queja)" class="bg-stone-800">Falla de Recolección (Queja)</option>
                                     <option value="Petición Comunitaria" class="bg-stone-800">Petición Comunitaria</option>
-                                    <option value="Solicitud de Empleo" class="bg-stone-800">Postulación de Empleo</option>
                                     <option value="Sugerencia" class="bg-stone-800">Sugerencia</option>
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-stone-400">
@@ -549,22 +666,29 @@
         </div>
     </footer>
 
-    <!-- Botón Flotante Chatbot (Renovado Icono Hoja/Bot) -->
-    <button onclick="toggleChat()" class="fixed bottom-6 right-6 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.5)] flex items-center justify-center text-2xl hover:shadow-[0_10px_35px_rgba(16,185,129,0.8)] transition-all duration-300 transform hover:scale-110 z-50 group border-2 border-white/50">
-        <i class="fa-solid fa-robot group-hover:animate-bounce"></i>
-    </button>
+    <!-- Botón Flotante de EcoMingo con Nubecita -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Nubecita de mensaje -->
+        <div id="ecomingo-bubble" onclick="toggleChat()" class="mb-2 bg-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-2xl rounded-br-none shadow-lg border border-emerald-200 cursor-pointer floating hover:bg-emerald-50 transition">
+            ¿Tienes alguna pregunta? 💬
+        </div>
+        <!-- Botón Circular con Personaje 3D -->
+        <button onclick="toggleChat()" class="bg-gradient-to-tr from-emerald-600 to-emerald-400 w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.5)] flex items-center justify-center hover:shadow-[0_10px_35px_rgba(16,185,129,0.8)] transition-all duration-300 transform hover:scale-110 border-2 border-white overflow-hidden p-1">
+            <img src="ecomingo.png" alt="EcoMingo 3D" class="w-full h-full object-contain rounded-full">
+        </button>
+    </div>
 
-    <!-- Ventana del Chatbot Avanzado e Interactivo -->
-    <div id="chatbot-container" class="fixed bottom-28 right-4 md:right-6 w-[340px] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden z-50 h-[500px]">
-        <!-- Cabecera Bot -->
+    <!-- Ventana del Chatbot EcoMingo -->
+    <div id="chatbot-container" class="fixed bottom-28 right-4 md:right-6 w-[340px] max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden z-50 h-[500px] max-h-[75vh]">
+        <!-- Cabecera EcoMingo -->
         <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white p-4 flex justify-between items-center shadow-sm z-10 border-b border-emerald-400/30">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-inner">
-                    <i class="fa-solid fa-leaf text-emerald-600 text-lg"></i>
+                <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-inner overflow-hidden p-0.5">
+                    <img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain rounded-full">
                 </div>
                 <div>
-                    <h3 class="font-bold text-base leading-tight">EcoBot Peñalver</h3>
-                    <span class="text-xs text-emerald-50 flex items-center gap-1 font-medium"><span class="w-2 h-2 bg-green-300 rounded-full inline-block animate-pulse"></span> En línea</span>
+                    <h3 class="font-bold text-base leading-tight">EcoMingo</h3>
+                    <span class="text-xs text-emerald-50 flex items-center gap-1 font-medium"><span class="w-2 h-2 bg-green-300 rounded-full inline-block animate-pulse"></span> Asistente Virtual 3D</span>
                 </div>
             </div>
             <button onclick="toggleChat()" class="text-white hover:text-emerald-100 transition transform hover:rotate-90"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -572,17 +696,18 @@
         
         <!-- Área de Mensajes -->
         <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-stone-50 flex flex-col gap-4 scroll-smooth">
-            <!-- Mensaje Inicial con Botones Inteligentes -->
             <div class="flex gap-2">
-                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm"><i class="fa-solid fa-robot text-sm"></i></div>
+                <div class="w-8 h-8 rounded-full bg-white border border-emerald-200 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden">
+                    <img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain">
+                </div>
                 <div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-4 rounded-2xl rounded-tl-none text-[14px] leading-relaxed w-full">
-                    ¡Hola! 👋 Soy EcoBot. ¿En qué te puedo ayudar hoy? Selecciona una opción o escríbeme:
+                    ¡Hola! 🦩🌿 Soy <strong>EcoMingo</strong>, tu asistente virtual de EPS Eco Peñalver. Puedes escribirme el nombre de tu sector o elegir una opción:
                     <div class="mt-3">
                         <button onclick="quickReply('¿Cuándo pasa el camión por mi sector?')" class="chat-btn-quick"><i class="fa-solid fa-truck text-emerald-500 mr-1"></i> Rutas de recolección</button>
                         <button onclick="quickReply('¿Cómo pago o declaro el aseo urbano?')" class="chat-btn-quick"><i class="fa-solid fa-file-invoice text-emerald-500 mr-1"></i> Pago de Aseo (SAT)</button>
-                        <button onclick="quickReply('Quiero reportar escombros o fallas')" class="chat-btn-quick"><i class="fa-solid fa-triangle-exclamation text-emerald-500 mr-1"></i> Reportar escombros</button>
-                        <button onclick="quickReply('¿Quién es el presidente de Ecopeñalver?')" class="chat-btn-quick"><i class="fa-solid fa-users text-emerald-500 mr-1"></i> Directiva de la empresa</button>
-                        <button onclick="quickReply('Eventos y limpieza de playas')" class="chat-btn-quick"><i class="fa-solid fa-umbrella-beach text-emerald-500 mr-1"></i> Limpieza de playas</button>
+                        <button onclick="quickReply('¿Qué actividades o talleres realizan?')" class="chat-btn-quick"><i class="fa-solid fa-school text-emerald-500 mr-1"></i> Talleres y actividades</button>
+                        <button onclick="quickReply('¿Quién dirige Ecopeñalver?')" class="chat-btn-quick"><i class="fa-solid fa-users text-emerald-500 mr-1"></i> Directiva y Alcaldía</button>
+                        <button onclick="quickReply('Quiero reportar una falla de recolección')" class="chat-btn-quick"><i class="fa-solid fa-triangle-exclamation text-emerald-500 mr-1"></i> Reportar falla</button>
                     </div>
                 </div>
             </div>
@@ -597,7 +722,7 @@
 
         <!-- Input -->
         <div class="p-3 bg-white border-t border-stone-200 flex gap-2">
-            <input type="text" id="chat-input" placeholder="Escribe aquí..." class="flex-1 px-4 py-2.5 bg-stone-100 border border-stone-200 rounded-xl text-[14px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" onkeypress="if(event.key === 'Enter') sendMessage(this.value)">
+            <input type="text" id="chat-input" placeholder="Pregúntame lo que quieras..." class="flex-1 px-4 py-2.5 bg-stone-100 border border-stone-200 rounded-xl text-[14px] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" onkeypress="if(event.key === 'Enter') sendMessage(this.value)">
             <button onclick="sendMessage(document.getElementById('chat-input').value)" class="bg-emerald-600 text-white w-12 h-11 rounded-xl hover:bg-emerald-500 transition shadow-md flex items-center justify-center">
                 <i class="fa-solid fa-paper-plane"></i>
             </button>
@@ -618,6 +743,16 @@
             document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
             calculateImpact();
         });
+
+        // Lightbox para Actividades Realizadas
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').innerText = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
 
         // Simulador de Impacto
         function calculateImpact() {
@@ -648,6 +783,7 @@
             document.getElementById('eco-level').innerText = level;
         }
 
+        // Rutas
         const routeData = {
             lunes: { title: 'Rutas del Lunes', desc: '<strong class="text-emerald-700 bg-emerald-100 px-2 py-1 rounded inline-block mb-1 border border-emerald-200"><i class="fa-regular fa-sun mr-1"></i> Turno Mañana:</strong><br> Campo Lindo 3 y transversales, Flamingo y transversales, Campo Lindo 1 y 2. Casco Central, Plaza Bolívar, Boulevard, Bote, CDI, ABEYYU, UNEFA, Mercado Municipal.<br><br><strong class="text-stone-800 bg-stone-200 px-2 py-1 rounded inline-block mb-1 border border-stone-300"><i class="fa-solid fa-moon mr-1"></i> Turno Tarde/Noche:</strong><br> Zona Comercial, Casco Central, Bote, Avenidas Principales.' },
             martes: { title: 'Rutas del Martes', desc: '<strong class="text-emerald-700 bg-emerald-100 px-2 py-1 rounded inline-block mb-1 border border-emerald-200"><i class="fa-regular fa-sun mr-1"></i> Turno Mañana:</strong><br> Parcelamiento, La Poza I, Cerro la Pava, La Colina, Sector Peñalver. Av. Principales, Casco Central, Plaza Bolívar, Mercado Municipal. Campo Mar, Zona Industrial, SEVEN, ECO INN, Arturos, Botalón.' },
@@ -678,9 +814,16 @@
             }, 300);
         }
 
-        // Lógica del Chatbot Avanzado
+        // Lógica Avanzada de EcoMingo
         function toggleChat() {
-            document.getElementById('chatbot-container').classList.toggle('show');
+            const chat = document.getElementById('chatbot-container');
+            const bubble = document.getElementById('ecomingo-bubble');
+            chat.classList.toggle('show');
+            if (chat.classList.contains('show')) {
+                bubble.style.display = 'none';
+            } else {
+                bubble.style.display = 'block';
+            }
         }
 
         function quickReply(text) {
@@ -696,7 +839,6 @@
             const typingIndicator = document.getElementById('typing-indicator');
             const inputField = document.getElementById('chat-input');
             
-            // User Message HTML
             const userMsgHtml = `<div class="flex gap-2 justify-end"><div class="bg-emerald-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-[14px] leading-relaxed max-w-[85%]">${message}</div></div>`;
             chatBox.insertAdjacentHTML('beforeend', userMsgHtml);
             
@@ -705,48 +847,88 @@
             typingIndicator.classList.remove('hidden');
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // Procesamiento Bot Base de Datos
             setTimeout(() => {
                 typingIndicator.classList.add('hidden');
                 const lowerMsg = message.toLowerCase();
-                let reply = "No estoy seguro de entender 🤔. Si tienes un reporte o solicitud, puedes usar el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a> al final de esta página.";
+                let reply = "";
 
-                if (/(empleo|trabajo|trabajar|vacante|currículum|cv)/i.test(lowerMsg)) {
-                    reply = "¡Qué bueno que quieras unirte! 🤝 Envía tu currículum a nuestro correo oficial: <strong>atencionecopenalverca@gmail.com</strong> indicando tu área de experiencia.";
-                } 
-                else if (/(dónde|donde|ubicación|oficina|dirección|llegar)/i.test(lowerMsg)) {
-                    reply = "📍 Nuestra Sede Administrativa Oficial está en la <strong>Calle Juan Bolívar, Puerto Píritu 6022, Anzoátegui</strong>, frente a la Alcaldía del Municipio Fernando de Peñalver.";
+                // 1. Detección inteligente por sectores específicos
+                if (/(campo lindo|flamingo|boulevard|abeyyu|unefa)/i.test(lowerMsg)) {
+                    reply = "🚚 Por ese sector el camión pasa los días <strong>Lunes en el turno de la mañana</strong>. Puedes ver el detalle completo en nuestro <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(horario|hora|abiertos|abren|cierran)/i.test(lowerMsg)) {
-                    reply = "🕒 Atendemos en oficinas administrativas de <strong>Lunes a Viernes, de 8:00 AM a 3:00 PM</strong>.";
+                else if (/(parcelamiento|poza 1|poza i|cerro la pava|colina|campo mar|zona industrial|seven|eco inn|botalon|botalón)/i.test(lowerMsg)) {
+                    reply = "🚚 Esa zona corresponde a la ruta de los días <strong>Martes en el turno de la mañana</strong>. Consulta más detalles en el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(ruta|basura|dias|días|camión|recolección|pasa)/i.test(lowerMsg)) {
-                    reply = "🚚 Contamos con 29 rutas semanales. Te invito a usar nuestro <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa Interactivo de Rutas</a> justo arriba en esta página para ver tu sector.";
+                else if (/(zaraza|potentini|abogados|olivos|matanza|palmas|poza 2|poza ii|curas|primero de mayo|hospital|rolingson)/i.test(lowerMsg)) {
+                    reply = "🚚 Ese sector se atiende los días <strong>Miércoles en el turno de la mañana</strong>. Te invito a revisar el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a> para más detalles.";
                 }
-                else if (/(queja|escombros|ramas|animal|muerto|reporte|falla|no pasó)/i.test(lowerMsg)) {
-                    reply = "⚠️ Para recolección de escombros o fallas de servicio, por favor llena el formulario en el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a>. ¡Llega directo a nuestro equipo!";
+                else if (/(santa rosa|anicasio|apamates|costa del sol|arboleda|floresta|melania|autentica|auténtica|pachaquito)/i.test(lowerMsg)) {
+                    reply = "🚚 Esa comunidad es atendida los días <strong>Jueves en el turno de la mañana</strong>. Puedes verificar los horarios en el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(alcaldesa|jannette|calista|alcaldía|alcalde)/i.test(lowerMsg)) {
-                    reply = "La alcaldesa <strong>Jannette Calista</strong> lidera actualmente el impulso del municipio. Bajo su gestión, Ecopeñalver concentra su capacidad en optimizar el aseo urbano local.";
+                else if (/(buenos aires|la planta|mochima|isla bonita|costa marfil|puerto delfin|puerto delfín|roma|puinare|hugo chavez|hugo chávez)/i.test(lowerMsg)) {
+                    reply = "🚚 Por esa zona pasamos los días <strong>Viernes en el turno de la mañana</strong>. ¡Saca tus desechos a tiempo! Revisa el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(presidente|gerente|jefe|director|luis|semeco)/i.test(lowerMsg)) {
-                    reply = "El <strong>Sr. Luis Semeco</strong> es el Presidente actual y máxima autoridad encargada de la dirección general y toma de decisiones estratégicas de la EPS Eco Peñalver C.A.";
+                else if (/(pioneros|los roques|corales|nuevo unare|la cerca|el hatillo)/i.test(lowerMsg)) {
+                    reply = "🚚 Ese sector corresponde a la ruta de los días <strong>Sábado en la mañana</strong>. Puedes ver todo el cronograma en el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(pago|pagar|sat|impuesto|tasa|cobro|declarar|aseo)/i.test(lowerMsg)) {
-                    reply = "💰 La facturación y cobro de la tasa de aseo urbano se articula junto a la alcaldía. Puedes acercarte a nuestra oficina o directamente al <strong>SAT Peñalver</strong> para procesar tus pagos y estar al día.";
+                else if (/(casco central|centro|mercado|plaza bolivar|plaza bolívar|comercio)/i.test(lowerMsg)) {
+                    reply = "🚚 El Casco Central, Zona Comercial y Mercado Municipal cuentan con recolección continua durante casi toda la semana (mañana y tarde/noche), incluyendo los domingos. Revisa tu día exacto en el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                else if (/(playa|playas|limpieza|eventos|iutepal|jornada)/i.test(lowerMsg)) {
-                    reply = "🌊 ¡Nos importa nuestro ecosistema costero! Ecopeñalver organiza y coordina jornadas especiales como la <strong>Limpieza Anual de la Playa</strong> en convenios con instituciones aliadas como el IUTEPAL.";
+                // 2. Temas institucionales y servicios
+                else if (/(quien eres|quién eres|ecomingo|como te llamas|cómo te llamas|tu nombre)/i.test(lowerMsg)) {
+                    reply = "¡Soy <strong>EcoMingo</strong>! 🦩🌿 El asistente virtual de EPS Eco Peñalver C.A. Estoy aquí para ayudarte con rutas de aseo, ubicación, talleres ecológicos y cualquier duda sobre nuestro municipio.";
                 }
-                else if (/(hola|buenas|saludos|buenos dias|buenas tardes)/i.test(lowerMsg)) {
-                    reply = "¡Hola! Qué gusto saludarte 🌿. ¿En qué te ayudo hoy?";
+                else if (/(mision|misión|vision|visión|objetivo|quienes son|quiénes son|que hacen|qué hacen)/i.test(lowerMsg)) {
+                    reply = "🌿 Somos una Empresa de Producción Social dedicada al saneamiento ambiental y la economía circular bajo la política de las <strong>6 R</strong>. Puedes leer nuestra Misión y Visión completa en la sección <a href='#quienes-somos' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Quiénes Somos</a>.";
+                }
+                else if (/(6 r|6r|reciclar|reciclaje|ambiente|ecologia|ecología|basura|bolsa|simulador)/i.test(lowerMsg)) {
+                    reply = "♻️ Promovemos las <strong>6 R</strong>: Reducir, Reutilizar, Reciclar, Recuperar, Reeducar y Reinsertar. ¡Prueba nuestro <a href='#simulador' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Simulador Ecológico</a> para ver cuánto ayudas a Puerto Píritu!";
+                }
+                else if (/(taller|talleres|actividad|actividades|escuela|colegio|cecilio|ezequiel|cayaurima|charla|conversatorio)/i.test(lowerMsg)) {
+                    reply = "🏫 ¡Estamos activos en las escuelas! Realizamos el <strong>Taller de Formación: Tu Guía Ecológica con Ecopeñalver</strong> en instituciones como la U.E. Cecilio Acosta, U.E. Ezequiel Zamora y E.U. Cayaurima. Mira las fotos en <a href='#actividades' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Actividades Realizadas</a>.";
+                }
+                else if (/(dónde|donde|ubicación|ubicacion|oficina|dirección|direccion|llegar|sede)/i.test(lowerMsg)) {
+                    reply = "📍 Nuestra Sede Administrativa está en la <strong>Calle Juan Bolívar, Puerto Píritu 6022, Anzoátegui</strong>, justo frente a la Alcaldía del Municipio Fernando de Peñalver.";
+                }
+                else if (/(horario|hora|abiertos|abren|cierran|atencion|atención)/i.test(lowerMsg)) {
+                    reply = "🕒 Nuestro horario de atención en oficinas administrativas es de <strong>Lunes a Viernes, de 8:00 AM a 3:00 PM</strong>.";
+                }
+                else if (/(ruta|dias|días|camión|camion|recolección|recoleccion|pasa|aseo)/i.test(lowerMsg)) {
+                    reply = "🚚 Ejecutamos <strong>29 rutas semanales</strong> en todo el municipio. Escríbeme el nombre de tu sector o revisa directamente nuestro <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa Interactivo de Rutas</a>.";
+                }
+                else if (/(queja|reporte|reportar|falla|no paso|no pasó|problema|peticion|petición|sugerencia)/i.test(lowerMsg)) {
+                    reply = "⚠️ Para reportar alguna falla de recolección, hacer una petición comunitaria o dejarnos una sugerencia, completa el formulario en nuestro <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes Ciudadanas</a>.";
+                }
+                else if (/(alcaldesa|jannette|calista|alcaldía|alcaldia|alcalde)/i.test(lowerMsg)) {
+                    reply = "La alcaldesa <strong>Jannette Calista</strong> impulsa actualmente el fortalecimiento del saneamiento ambiental en el Municipio Fernando de Peñalver junto a todo el equipo de EPS Eco Peñalver C.A.";
+                }
+                else if (/(presidente|gerente|jefe|director|luis|semeco|directiva|dirige)/i.test(lowerMsg)) {
+                    reply = "El <strong>Sr. Luis Semeco</strong> es el Presidente actual de EPS Eco Peñalver C.A., trabajando de la mano con la gestión de la alcaldesa Jannette Calista.";
+                }
+                else if (/(pago|pagar|sat|impuesto|tasa|cobro|declarar|factura|costo|precio)/i.test(lowerMsg)) {
+                    reply = "💰 La facturación y pago de la tasa de aseo urbano se gestiona de manera articulada con la alcaldía. Puedes acercarte a nuestra sede o directamente al <strong>SAT Peñalver</strong> para ponerte al día.";
+                }
+                else if (/(playa|playas|limpieza|eventos|jornada|costa)/i.test(lowerMsg)) {
+                    reply = "🌊 Cuidamos nuestras costas con jornadas especiales de saneamiento y limpieza de playas en conjunto con instituciones aliadas y la comunidad. ¡Mantente atento a nuestra sección de <a href='#actividades' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Actividades</a>!";
+                }
+                else if (/(correo|email|contacto|telefono|teléfono|comunicar|escribir)/i.test(lowerMsg)) {
+                    reply = "📩 Puedes escribirnos al correo oficial <strong>atencionecopenalverca@gmail.com</strong> o enviarnos tu mensaje directo desde el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a>.";
+                }
+                else if (/(hola|buenas|saludos|buenos dias|buenos días|buenas tardes|buenas noches|hey)/i.test(lowerMsg)) {
+                    reply = "¡Hola! 🦩 Qué alegría saludarte. Soy <strong>EcoMingo</strong>. Pregúntame por tu sector, nuestras rutas, pagos en el SAT o talleres escolares.";
+                }
+                else if (/(gracias|excelente|genial|perfecto|chevere|chévere|bien|adios|adiós|chao)/i.test(lowerMsg)) {
+                    reply = "¡Siempre a la orden! 🌿 Juntos mantenemos a Puerto Píritu limpio y sustentable. Si necesitas algo más, aquí estaré.";
+                }
+                else {
+                    // Respuesta inteligente que siempre orienta al usuario sin decir "no sé"
+                    reply = "¡Gracias por tu consulta! 🦩 Para brindarte la atención más precisa sobre ese tema, te invito a dejarnos tu mensaje en el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a> o escribirnos a <strong>atencionecopenalverca@gmail.com</strong>. También puedes consultar el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a> si buscas horarios de recolección.";
                 }
 
-                // Bot Message HTML
-                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm"><i class="fa-solid fa-robot text-sm"></i></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
+                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-white border border-emerald-200 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden"><img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain"></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
                 chatBox.insertAdjacentHTML('beforeend', botMsgHtml);
                 chatBox.scrollTop = chatBox.scrollHeight;
-            }, 1000); 
+            }, 900); 
         }
     </script>
 </body>
