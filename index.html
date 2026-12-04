@@ -37,7 +37,16 @@
         .floating { animation: float 4s ease-in-out infinite; }
         .floating-delayed { animation: float 4s ease-in-out infinite; animation-delay: 2s; }
 
-        /* Galería Interactiva */
+        /* Orbes animados para efecto Glass */
+        @keyframes blobMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.08); }
+            66% { transform: translate(-20px, 25px) scale(0.95); }
+        }
+        .animate-blob { animation: blobMove 10s ease-in-out infinite; }
+        .animate-blob-delayed { animation: blobMove 12s ease-in-out infinite; animation-delay: 3s; }
+
+        /* Galería Interactiva (Lo que puedes hacer) */
         .gallery-item {
             overflow: hidden;
             border-radius: 1.5rem;
@@ -74,31 +83,24 @@
         }
         .gallery-item:hover .gallery-text { bottom: 0; }
 
-        /* Galería de Actividades */
-        .activity-photo {
-            overflow: hidden;
-            border-radius: 1.25rem;
+        /* Galería Dinámica de Actividades (Carrusel + Miniaturas) */
+        .carousel-stage-img {
+            transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .activity-thumb {
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
             cursor: pointer;
-            position: relative;
+            opacity: 0.65;
         }
-        .activity-photo img {
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .activity-photo:hover img {
-            transform: scale(1.08);
-        }
-        .activity-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(6, 78, 59, 0.4);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .activity-photo:hover .activity-overlay {
+        .activity-thumb:hover {
             opacity: 1;
+            transform: translateY(-4px);
+        }
+        .activity-thumb.active {
+            opacity: 1;
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(16, 185, 129, 0.35);
+            border-color: #10b981;
         }
 
         /* Iconos de Sugerencia Modernos */
@@ -198,12 +200,12 @@
                     <img src="logoecopeñalver.jpg" alt="Logo Eco Peñalver" class="h-12 object-contain bg-transparent">
                 </div>
                 
-                <div class="hidden md:flex space-x-5 items-center">
+                <div class="hidden md:flex space-x-5 items-center text-sm lg:text-base">
                     <a href="#inicio" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Inicio</a>
                     <a href="#quienes-somos" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Quiénes Somos</a>
-                    <a href="#acciones" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Sugerencias</a>
                     <a href="#actividades" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Actividades</a>
                     <a href="#rutas" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Rutas</a>
+                    <a href="#portal-pagos" class="text-emerald-700 hover:text-emerald-500 font-bold transition flex items-center gap-1"><i class="fa-solid fa-credit-card text-xs"></i> Pagos</a>
                     <a href="#simulador" class="text-stone-600 hover:text-emerald-600 font-semibold transition">Simulador</a>
                     <a href="#contacto" class="bg-emerald-600 text-white px-5 py-2 rounded-full font-bold hover:bg-emerald-700 transition shadow-lg hover:shadow-emerald-500/30 transform hover:-translate-y-0.5">Solicitudes</a>
                 </div>
@@ -362,7 +364,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN: Actividades Realizadas -->
+    <!-- SECCIÓN MEJORADA: Actividades Realizadas (Galería Dinámica Interactiva) -->
     <section id="actividades" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14 fade-in-up">
@@ -373,8 +375,8 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-400 to-emerald-600 mx-auto mt-5 rounded-full"></div>
             </div>
 
-            <div class="bg-gradient-to-br from-emerald-50 via-white to-stone-50 rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-emerald-100 fade-in-up">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 border-b border-emerald-100 pb-8">
+            <div class="bg-gradient-to-br from-emerald-50 via-white to-stone-50 rounded-[2.5rem] p-6 sm:p-8 md:p-12 shadow-xl border border-emerald-100 fade-in-up">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6 border-b border-emerald-100 pb-6">
                     <div>
                         <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Actividad Destacada del Mes</span>
                         <h3 class="text-2xl md:text-4xl font-black text-stone-800 mt-1">
@@ -388,48 +390,82 @@
                     </div>
                 </div>
 
-                <p class="text-stone-600 text-lg leading-relaxed mb-10 max-w-4xl">
+                <p class="text-stone-600 text-base md:text-lg leading-relaxed mb-8 max-w-4xl">
                     Llevamos a cabo jornadas de conversatorios educativos en distintas instituciones escolares de nuestro municipio —incluyendo la <strong>U.E. Cecilio Acosta</strong>, la <strong>U.E. Ezequiel Zamora</strong> y la <strong>E.U. Cayaurima</strong>— con el objetivo de sembrar conciencia ambiental en los más jóvenes, enseñando el manejo responsable de los desechos y el valor de aplicar las 6 R en la escuela y el hogar.
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad1.jpg', 'Taller de Formación: Tu Guía Ecológica con Ecopeñalver')">
-                        <img src="actividad1.jpg" alt="Actividad Escolar 1" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+                <!-- Escenario Principal Dinámico (Carrusel) -->
+                <div id="activity-carousel" class="relative rounded-3xl overflow-hidden shadow-2xl bg-stone-900 aspect-[16/10] sm:aspect-[16/9] max-h-[520px] w-full group" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+                    <img id="carousel-main-img" src="actividad1.jpg" alt="Actividad Escolar" class="carousel-stage-img w-full h-full object-cover cursor-pointer" onclick="openLightboxAtCurrent()">
+                    
+                    <!-- Gradiente inferior + Barra Glass de descripción -->
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3 text-white max-w-xl">
+                            <span id="carousel-counter" class="text-xs font-bold uppercase tracking-widest text-emerald-300 block mb-1">Fotografía 1 de 6</span>
+                            <p id="carousel-caption" class="text-sm sm:text-base font-semibold">Taller de Formación: Tu Guía Ecológica con Ecopeñalver</p>
+                        </div>
+                        <button onclick="openLightboxAtCurrent()" class="self-start sm:self-end bg-emerald-500/90 hover:bg-emerald-400 text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm backdrop-blur-md shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-expand"></i> Ampliar
+                        </button>
                     </div>
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad2.jpg', 'Conversatorio en Instituciones Escolares')">
-                        <img src="actividad2.jpg" alt="Actividad Escolar 2" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
-                    </div>
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad3.jpg', 'Participación Estudiantil - Eco Peñalver')">
-                        <img src="actividad3.jpg" alt="Actividad Escolar 3" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
-                    </div>
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad4.jpg', 'Educación Ambiental y Política de las 6 R')">
-                        <img src="actividad4.jpg" alt="Actividad Escolar 4" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
-                    </div>
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad5.jpg', 'Formación Ecológica en Puerto Píritu')">
-                        <img src="actividad5.jpg" alt="Actividad Escolar 5" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
-                    </div>
-                    <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad6.jpg', 'Compromiso con el Futuro Verde del Municipio')">
-                        <img src="actividad6.jpg" alt="Actividad Escolar 6" class="w-full h-full object-cover">
-                        <div class="activity-overlay"><i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i></div>
+
+                    <!-- Controles Anterior / Siguiente -->
+                    <button onclick="prevActivitySlide()" aria-label="Foto anterior" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-emerald-500 text-white backdrop-blur-md border border-white/30 flex items-center justify-center transition transform hover:scale-110 shadow-lg">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextActivitySlide()" aria-label="Foto siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 hover:bg-emerald-500 text-white backdrop-blur-md border border-white/30 flex items-center justify-center transition transform hover:scale-110 shadow-lg">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Indicador de Reproducción Automática -->
+                    <div class="absolute top-4 right-4 bg-black/40 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-2">
+                        <span id="autoplay-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="autoplay-label">Galería Dinámica</span>
                     </div>
                 </div>
-                <p class="text-center text-stone-400 text-xs mt-6"><i class="fa-solid fa-hand-pointer mr-1"></i> Toca cualquier fotografía para verla en pantalla completa.</p>
+
+                <!-- Miniaturas Interactivas (6 Fotos) -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 mt-6" id="activity-thumbnails">
+                    <div onclick="goToActivitySlide(0)" class="activity-thumb active rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad1.jpg" alt="Miniatura 1" class="w-full h-full object-cover">
+                    </div>
+                    <div onclick="goToActivitySlide(1)" class="activity-thumb rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad2.jpg" alt="Miniatura 2" class="w-full h-full object-cover">
+                    </div>
+                    <div onclick="goToActivitySlide(2)" class="activity-thumb rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad3.jpg" alt="Miniatura 3" class="w-full h-full object-cover">
+                    </div>
+                    <div onclick="goToActivitySlide(3)" class="activity-thumb rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad4.jpg" alt="Miniatura 4" class="w-full h-full object-cover">
+                    </div>
+                    <div onclick="goToActivitySlide(4)" class="activity-thumb rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad5.jpg" alt="Miniatura 5" class="w-full h-full object-cover">
+                    </div>
+                    <div onclick="goToActivitySlide(5)" class="activity-thumb rounded-2xl overflow-hidden h-20 sm:h-24 border-2 border-transparent bg-stone-200">
+                        <img src="actividad6.jpg" alt="Miniatura 6" class="w-full h-full object-cover">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Visor de Fotos (Lightbox Modal) -->
-    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
-        <button class="absolute top-6 right-6 text-white text-3xl hover:text-emerald-400 transition"><i class="fa-solid fa-xmark"></i></button>
-        <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl border-2 border-white/20">
-            <p id="lightbox-caption" class="text-white text-lg font-medium mt-4"></p>
+    <!-- Visor de Fotos (Lightbox Interactivo con Navegación) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden bg-black/92 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-emerald-400 transition z-20"><i class="fa-solid fa-xmark"></i></button>
+        
+        <button onclick="event.stopPropagation(); lightboxNav(-1)" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-emerald-500 text-white backdrop-blur-md border border-white/25 flex items-center justify-center transition z-20">
+            <i class="fa-solid fa-chevron-left text-xl"></i>
+        </button>
+
+        <div class="max-w-4xl w-full text-center px-12" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl border-2 border-white/20">
+            <p id="lightbox-caption" class="text-white text-base sm:text-lg font-medium mt-4"></p>
+            <span id="lightbox-counter" class="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1 block"></span>
         </div>
+
+        <button onclick="event.stopPropagation(); lightboxNav(1)" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-emerald-500 text-white backdrop-blur-md border border-white/25 flex items-center justify-center transition z-20">
+            <i class="fa-solid fa-chevron-right text-xl"></i>
+        </button>
     </div>
 
     <!-- Mapa Interactivo Dinámico -->
@@ -475,6 +511,73 @@
                             <p><strong class="text-emerald-700 bg-emerald-100 px-2 py-1 rounded inline-block mb-1 border border-emerald-200 shadow-sm"><i class="fa-regular fa-sun mr-1"></i> Turno Mañana:</strong><br> Campo Lindo 3 y transversales, Flamingo y transversales, Campo Lindo 1 y 2. Casco Central, Plaza Bolívar, Boulevard, Bote, CDI, ABEYYU, UNEFA, Mercado Municipal.</p>
                             <p><strong class="text-stone-800 bg-stone-200 px-2 py-1 rounded inline-block mb-1 border border-stone-300 shadow-sm"><i class="fa-solid fa-moon mr-1"></i> Turno Tarde/Noche:</strong><br> Zona Comercial, Casco Central, Bote, Avenidas Principales.</p>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Portal de Pagos de Contribuyentes (Efecto Glass + Próximamente) -->
+    <section id="portal-pagos" class="relative py-28 overflow-hidden bg-gradient-to-br from-emerald-950 via-stone-900 to-teal-950 text-white">
+        <!-- Esferas de luz animadas detrás del cristal -->
+        <div class="absolute top-10 left-10 w-80 h-80 bg-emerald-500/30 rounded-full blur-3xl animate-blob pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-teal-400/25 rounded-full blur-3xl animate-blob-delayed pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-emerald-300/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <!-- Tarjeta Principal Glassmorphism -->
+            <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2.5rem] p-8 sm:p-12 md:p-14 shadow-[0_30px_70px_rgba(0,0,0,0.45)] text-center relative overflow-hidden">
+                <!-- Brillo decorativo superior -->
+                <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-300/70 to-transparent"></div>
+
+                <!-- Insignia Próximamente -->
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-extrabold text-xs sm:text-sm uppercase tracking-widest mb-6 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
+                    Próximamente
+                </div>
+
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-5 drop-shadow-md">
+                    Portal de Pagos para <span class="text-emerald-300">Contribuyentes</span>
+                </h2>
+
+                <p class="text-stone-200 text-base sm:text-xl font-light leading-relaxed max-w-3xl mx-auto mb-10">
+                    Muy pronto pondremos a disposición de todos los contribuyentes residenciales y comerciales del Municipio Fernando de Peñalver una plataforma digital segura para <strong>registrar sus pagos del servicio de aseo urbano</strong>, consultar su historial y descargar comprobantes oficiales de manera rápida y desde cualquier lugar.
+                </p>
+
+                <!-- 3 Pilares en Mini Tarjetas Glass -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 text-emerald-300 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">Registro en Línea</h4>
+                        <p class="text-stone-300 text-xs leading-relaxed">Reporta tus transferencias o pagos móviles del aseo urbano en pocos clics.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 text-emerald-300 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">Control de Estatus</h4>
+                        <p class="text-stone-300 text-xs leading-relaxed">Consulta tu saldo y mantén al día tu estatus como contribuyente municipal.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 text-emerald-300 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">Comprobantes Digitales</h4>
+                        <p class="text-stone-300 text-xs leading-relaxed">Obtén tus recibos verificados listos para guardar o imprimir.</p>
+                    </div>
+                </div>
+
+                <!-- Botón de Redirección (Cuando tengas la URL del portal, reemplaza href="#portal-pagos" por el enlace real y elimina el onclick) -->
+                <div class="flex flex-col items-center gap-3">
+                    <a href="#portal-pagos" onclick="showPortalNotice(event)" class="inline-flex items-center gap-3 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-stone-950 font-black py-4 px-10 rounded-full text-base sm:text-lg shadow-[0_10px_30px_rgba(16,185,129,0.45)] transition-all duration-300 transform hover:scale-105">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Acceder al Portal de Pagos
+                        <span class="text-xs bg-stone-950/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider">Pronto</span>
+                    </a>
+                    <div id="portal-toast" class="hidden mt-3 px-5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-sm font-medium backdrop-blur-md">
+                        <i class="fa-solid fa-circle-info mr-1.5"></i> Estamos afinando los últimos detalles del Portal de Contribuyentes. ¡Muy pronto estará habilitado!
                     </div>
                 </div>
             </div>
@@ -660,23 +763,23 @@
         </div>
     </footer>
 
-    <!-- Botón Flotante de EcoMingo con Nubecita (Usa ecomingo1.jpg) -->
+    <!-- Botón Flotante de EcoMingo con Nubecita (Usa ecomingo1.png) -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
         <div id="ecomingo-bubble" onclick="toggleChat()" class="mb-2 bg-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-2xl rounded-br-none shadow-lg border border-emerald-200 cursor-pointer floating hover:bg-emerald-50 transition">
             ¿Tienes alguna pregunta? 💬
         </div>
-        <button onclick="toggleChat()" class="bg-black w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.55)] flex items-center justify-center hover:shadow-[0_10px_35px_rgba(16,185,129,0.85)] transition-all duration-300 transform hover:scale-110 border-2 border-emerald-400 overflow-hidden">
-            <img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110">
+        <button onclick="toggleChat()" class="bg-gradient-to-tr from-emerald-600 to-emerald-400 w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.55)] flex items-center justify-center hover:shadow-[0_10px_35px_rgba(16,185,129,0.85)] transition-all duration-300 transform hover:scale-110 border-2 border-white overflow-hidden">
+            <img src="ecomingo1.png" alt="EcoMingo" class="w-full h-full object-cover scale-110">
         </button>
     </div>
 
     <!-- Ventana del Chatbot EcoMingo -->
     <div id="chatbot-container" class="fixed bottom-28 right-4 md:right-6 w-[340px] max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden z-50 h-[520px] max-h-[78vh]">
-        <!-- Cabecera EcoMingo (Usa ecomingo1.jpg) -->
+        <!-- Cabecera EcoMingo (Usa ecomingo1.png) -->
         <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white p-4 flex justify-between items-center shadow-sm z-10 border-b border-emerald-400/30">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 bg-black rounded-full flex items-center justify-center shadow-inner overflow-hidden border border-emerald-300">
-                    <img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110">
+                <div class="w-11 h-11 bg-emerald-800/40 rounded-full flex items-center justify-center shadow-inner overflow-hidden border border-white/60">
+                    <img src="ecomingo1.png" alt="EcoMingo" class="w-full h-full object-cover scale-110">
                 </div>
                 <div>
                     <h3 class="font-bold text-base leading-tight">EcoMingo</h3>
@@ -688,16 +791,16 @@
         
         <!-- Área de Mensajes -->
         <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-stone-50 flex flex-col gap-4 scroll-smooth">
-            <!-- Tarjeta de Bienvenida con EcoMingo de Cuerpo Completo (Usa ecomingo.jpg) -->
+            <!-- Tarjeta de Bienvenida con EcoMingo de Cuerpo Completo (Usa ecomingo.png) -->
             <div class="bg-white border border-stone-200 shadow-sm rounded-2xl overflow-hidden">
-                <div class="bg-black flex justify-center items-center p-2">
-                    <img src="ecomingo.jpg" alt="EcoMingo Cuerpo Completo" class="h-40 object-contain">
+                <div class="bg-gradient-to-b from-emerald-50 to-white flex justify-center items-center p-2">
+                    <img src="ecomingo.png" alt="EcoMingo Cuerpo Completo" class="h-40 object-contain">
                 </div>
                 <div class="p-4 text-stone-700 text-[14px] leading-relaxed">
                     ¡Hola! 🦩🌿 Soy <strong>EcoMingo</strong>, tu asistente virtual de EPS Eco Peñalver. Escríbeme el nombre de tu sector o elige una opción:
                     <div class="mt-3">
                         <button onclick="quickReply('¿Cuándo pasa el camión por mi sector?')" class="chat-btn-quick"><i class="fa-solid fa-truck text-emerald-500 mr-1"></i> Rutas de recolección</button>
-                        <button onclick="quickReply('¿Cómo pago o declaro el aseo urbano?')" class="chat-btn-quick"><i class="fa-solid fa-file-invoice text-emerald-500 mr-1"></i> Pago de Aseo (SAT)</button>
+                        <button onclick="quickReply('¿Cómo pago o declaro el aseo urbano?')" class="chat-btn-quick"><i class="fa-solid fa-file-invoice text-emerald-500 mr-1"></i> Pago de Aseo / Portal</button>
                         <button onclick="quickReply('¿Qué actividades o talleres realizan?')" class="chat-btn-quick"><i class="fa-solid fa-school text-emerald-500 mr-1"></i> Talleres y actividades</button>
                         <button onclick="quickReply('¿Quién dirige Ecopeñalver?')" class="chat-btn-quick"><i class="fa-solid fa-users text-emerald-500 mr-1"></i> Directiva y Alcaldía</button>
                         <button onclick="quickReply('Quiero reportar una falla de recolección')" class="chat-btn-quick"><i class="fa-solid fa-triangle-exclamation text-emerald-500 mr-1"></i> Reportar falla</button>
@@ -735,16 +838,127 @@
 
             document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
             calculateImpact();
+            startCarouselAutoPlay();
         });
 
-        // Lightbox para Actividades Realizadas
-        function openLightbox(src, caption) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-caption').innerText = caption;
-            document.getElementById('lightbox-modal').classList.remove('hidden');
+        // ==========================================
+        // GALERÍA DINÁMICA DE ACTIVIDADES (CARRUSEL + LIGHTBOX)
+        // ==========================================
+        const activitySlides = [
+            { src: 'actividad1.jpg', caption: 'Taller de Formación: Tu Guía Ecológica con Ecopeñalver' },
+            { src: 'actividad2.jpg', caption: 'Conversatorio ambiental en instituciones escolares del municipio' },
+            { src: 'actividad3.jpg', caption: 'Participación activa de los estudiantes — EPS Eco Peñalver' },
+            { src: 'actividad4.jpg', caption: 'Educación ambiental y aplicación práctica de las 6 R' },
+            { src: 'actividad5.jpg', caption: 'Formación ecológica en U.E. Cecilio Acosta, Ezequiel Zamora y E.U. Cayaurima' },
+            { src: 'actividad6.jpg', caption: 'Sembrando conciencia para un Puerto Píritu limpio y sustentable' }
+        ];
+
+        let currentSlide = 0;
+        let carouselInterval = null;
+
+        function updateActivityCarousel(index) {
+            currentSlide = (index + activitySlides.length) % activitySlides.length;
+            const mainImg = document.getElementById('carousel-main-img');
+            const caption = document.getElementById('carousel-caption');
+            const counter = document.getElementById('carousel-counter');
+            const thumbs = document.querySelectorAll('.activity-thumb');
+
+            mainImg.style.opacity = '0.35';
+            mainImg.style.transform = 'scale(1.04)';
+
+            setTimeout(() => {
+                mainImg.src = activitySlides[currentSlide].src;
+                caption.innerText = activitySlides[currentSlide].caption;
+                counter.innerText = `Fotografía ${currentSlide + 1} de ${activitySlides.length}`;
+                mainImg.style.opacity = '1';
+                mainImg.style.transform = 'scale(1)';
+            }, 180);
+
+            thumbs.forEach((thumb, idx) => {
+                thumb.classList.toggle('active', idx === currentSlide);
+            });
         }
+
+        function nextActivitySlide() {
+            updateActivityCarousel(currentSlide + 1);
+            resetCarouselAutoPlay();
+        }
+
+        function prevActivitySlide() {
+            updateActivityCarousel(currentSlide - 1);
+            resetCarouselAutoPlay();
+        }
+
+        function goToActivitySlide(index) {
+            updateActivityCarousel(index);
+            resetCarouselAutoPlay();
+        }
+
+        function startCarouselAutoPlay() {
+            carouselInterval = setInterval(() => {
+                updateActivityCarousel(currentSlide + 1);
+            }, 4500);
+        }
+
+        function pauseCarousel() {
+            clearInterval(carouselInterval);
+            document.getElementById('autoplay-dot').classList.remove('animate-pulse');
+            document.getElementById('autoplay-label').innerText = 'En pausa';
+        }
+
+        function resumeCarousel() {
+            clearInterval(carouselInterval);
+            startCarouselAutoPlay();
+            document.getElementById('autoplay-dot').classList.add('animate-pulse');
+            document.getElementById('autoplay-label').innerText = 'Galería Dinámica';
+        }
+
+        function resetCarouselAutoPlay() {
+            clearInterval(carouselInterval);
+            startCarouselAutoPlay();
+        }
+
+        // Lightbox con navegación
+        function openLightboxAtCurrent() {
+            const modal = document.getElementById('lightbox-modal');
+            updateLightboxContent();
+            modal.classList.remove('hidden');
+            pauseCarousel();
+        }
+
+        function updateLightboxContent() {
+            document.getElementById('lightbox-img').src = activitySlides[currentSlide].src;
+            document.getElementById('lightbox-caption').innerText = activitySlides[currentSlide].caption;
+            document.getElementById('lightbox-counter').innerText = `${currentSlide + 1} / ${activitySlides.length}`;
+        }
+
+        function lightboxNav(step) {
+            updateActivityCarousel(currentSlide + step);
+            updateLightboxContent();
+        }
+
         function closeLightbox() {
             document.getElementById('lightbox-modal').classList.add('hidden');
+            resumeCarousel();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightbox-modal');
+            if (!modal.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') lightboxNav(1);
+                if (e.key === 'ArrowLeft') lightboxNav(-1);
+                if (e.key === 'Escape') closeLightbox();
+            }
+        });
+
+        // Aviso del Portal de Pagos (Próximamente)
+        function showPortalNotice(e) {
+            e.preventDefault();
+            const toast = document.getElementById('portal-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
         }
 
         // Simulador de Impacto
@@ -896,8 +1110,8 @@
                 else if (/(presidente|gerente|jefe|director|luis|semeco|directiva|dirige)/i.test(lowerMsg)) {
                     reply = "El <strong>Sr. Luis Semeco</strong> es el Presidente actual de EPS Eco Peñalver C.A., trabajando de la mano con la gestión de la alcaldesa Jannette Calista.";
                 }
-                else if (/(pago|pagar|sat|impuesto|tasa|cobro|declarar|factura|costo|precio)/i.test(lowerMsg)) {
-                    reply = "💰 La facturación y pago de la tasa de aseo urbano se gestiona de manera articulada con la alcaldía. Puedes acercarte a nuestra sede o directamente al <strong>SAT Peñalver</strong> para ponerte al día.";
+                else if (/(pago|pagar|sat|impuesto|tasa|cobro|declarar|factura|costo|precio|portal|contribuyente)/i.test(lowerMsg)) {
+                    reply = "💰 Muy pronto estará activo nuestro <a href='#portal-pagos' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal Web de Pagos para Contribuyentes</a>. Mientras tanto, puedes acercarte a nuestra sede administrativa o al <strong>SAT Peñalver</strong> para estar al día.";
                 }
                 else if (/(playa|playas|limpieza|eventos|jornada|costa)/i.test(lowerMsg)) {
                     reply = "🌊 Cuidamos nuestras costas con jornadas especiales de saneamiento y limpieza de playas en conjunto con instituciones aliadas y la comunidad. ¡Mantente atento a nuestra sección de <a href='#actividades' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Actividades</a>!";
@@ -906,7 +1120,7 @@
                     reply = "📩 Puedes escribirnos al correo oficial <strong>atencionecopenalverca@gmail.com</strong> o enviarnos tu mensaje directo desde el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a>.";
                 }
                 else if (/(hola|buenas|saludos|buenos dias|buenos días|buenas tardes|buenas noches|hey)/i.test(lowerMsg)) {
-                    reply = "¡Hola! 🦩 Qué alegría saludarte. Soy <strong>EcoMingo</strong>. Pregúntame por tu sector, nuestras rutas, pagos en el SAT o talleres escolares.";
+                    reply = "¡Hola! 🦩 Qué alegría saludarte. Soy <strong>EcoMingo</strong>. Pregúntame por tu sector, nuestras rutas, pagos o talleres escolares.";
                 }
                 else if (/(gracias|excelente|genial|perfecto|chevere|chévere|bien|adios|adiós|chao)/i.test(lowerMsg)) {
                     reply = "¡Siempre a la orden! 🌿 Juntos mantenemos a Puerto Píritu limpio y sustentable. Si necesitas algo más, aquí estaré.";
@@ -915,7 +1129,7 @@
                     reply = "¡Gracias por tu consulta! 🦩 Para brindarte la atención más precisa sobre ese tema, te invito a dejarnos tu mensaje en el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a> o escribirnos a <strong>atencionecopenalverca@gmail.com</strong>. También puedes consultar el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a> si buscas horarios de recolección.";
                 }
 
-                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-black border border-emerald-400 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden"><img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110"></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
+                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-300 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden"><img src="ecomingo1.png" alt="EcoMingo" class="w-full h-full object-cover scale-110"></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
                 chatBox.insertAdjacentHTML('beforeend', botMsgHtml);
                 chatBox.scrollTop = chatBox.scrollHeight;
             }, 900); 
