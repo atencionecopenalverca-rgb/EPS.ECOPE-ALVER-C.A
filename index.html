@@ -236,9 +236,8 @@
         </div>
     </section>
 
-    <!-- SECCIÓN QUIÉNES SOMOS + MISIÓN Y VISIÓN (Efecto Glass sobre fondo de Jannette Calista) -->
+    <!-- SECCIÓN QUIÉNES SOMOS + MISIÓN Y VISIÓN -->
     <section id="quienes-somos" class="relative py-28 overflow-hidden flex items-center justify-center min-h-[90vh]">
-        <!-- Fondo Blur reducido para que se vea a la alcaldesa -->
         <div class="absolute inset-0 bg-cover bg-center bg-fixed transform scale-105" style="background-image: url('jannettecalista.jfif'); filter: blur(2px);"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-emerald-900/65 to-stone-900/85"></div>
 
@@ -248,7 +247,6 @@
                 ¿Quiénes <span class="text-emerald-400">Somos?</span>
             </h3>
             
-            <!-- Panel Principal Glassmorphism -->
             <div class="bg-white/10 backdrop-blur-md p-8 md:p-10 rounded-[2.5rem] border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.4)] mb-8">
                 <p class="text-lg md:text-xl text-stone-100 leading-relaxed mb-6 font-light drop-shadow-md">
                     La <strong>Empresa de Producción Social Eco Peñalver, C.A. (EPS ECOPEÑALVER, C.A.)</strong> es una organización enfocada en el saneamiento ambiental, la gestión sostenible de desechos sólidos y la promoción de una cultura ecológica fundamentada en la política de las "6 R".
@@ -261,7 +259,7 @@
                 </div>
             </div>
 
-            <!-- NUEVO: Misión y Visión con Efecto Glass -->
+            <!-- Misión y Visión con Efecto Glass -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
                 <div class="bg-white/10 backdrop-blur-md p-8 rounded-[2rem] border border-white/20 shadow-xl hover:bg-white/15 transition duration-300 transform hover:-translate-y-1">
                     <div class="flex items-center gap-3 mb-4">
@@ -299,7 +297,6 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-500 to-emerald-400 mx-auto mt-6 rounded-full"></div>
             </div>
 
-            <!-- Galería Dinámica -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 fade-in-up">
                 <div class="gallery-item h-[400px] bg-stone-800">
                     <img src="recuperarespacios.jpg" alt="Recuperar Espacios">
@@ -326,7 +323,6 @@
                 </div>
             </div>
 
-            <!-- Iconos de Sugerencias -->
             <div class="text-center mb-10 fade-in-up">
                 <h3 class="text-2xl font-bold text-stone-300">Pequeñas acciones, grandes cambios</h3>
             </div>
@@ -366,7 +362,7 @@
         </div>
     </section>
 
-    <!-- NUEVA SECCIÓN: Actividades Realizadas (Actualización Mensual) -->
+    <!-- SECCIÓN: Actividades Realizadas -->
     <section id="actividades" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14 fade-in-up">
@@ -377,7 +373,6 @@
                 <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-400 to-emerald-600 mx-auto mt-5 rounded-full"></div>
             </div>
 
-            <!-- Tarjeta de Actividad Destacada del Mes -->
             <div class="bg-gradient-to-br from-emerald-50 via-white to-stone-50 rounded-[2.5rem] p-8 md:p-12 shadow-xl border border-emerald-100 fade-in-up">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 border-b border-emerald-100 pb-8">
                     <div>
@@ -397,7 +392,6 @@
                     Llevamos a cabo jornadas de conversatorios educativos en distintas instituciones escolares de nuestro municipio —incluyendo la <strong>U.E. Cecilio Acosta</strong>, la <strong>U.E. Ezequiel Zamora</strong> y la <strong>E.U. Cayaurima</strong>— con el objetivo de sembrar conciencia ambiental en los más jóvenes, enseñando el manejo responsable de los desechos y el valor de aplicar las 6 R en la escuela y el hogar.
                 </p>
 
-                <!-- Galería Interactiva de 6 Fotos (Haz clic para ampliar) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="activity-photo h-64 shadow-md" onclick="openLightbox('actividad1.jpg', 'Taller de Formación: Tu Guía Ecológica con Ecopeñalver')">
                         <img src="actividad1.jpg" alt="Actividad Escolar 1" class="w-full h-full object-cover">
@@ -567,7 +561,7 @@
         </div>
     </section>
 
-    <!-- Portal de Solicitudes (Depurado: sin escombros/ramas ni empleos) -->
+    <!-- Portal de Solicitudes -->
     <section id="contacto" class="py-24 bg-stone-900 text-white relative overflow-hidden border-t-8 border-emerald-500">
         <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-emerald-900/40 rounded-full blur-3xl"></div>
@@ -666,25 +660,23 @@
         </div>
     </footer>
 
-    <!-- Botón Flotante de EcoMingo con Nubecita -->
+    <!-- Botón Flotante de EcoMingo con Nubecita (Usa ecomingo1.jpg) -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <!-- Nubecita de mensaje -->
         <div id="ecomingo-bubble" onclick="toggleChat()" class="mb-2 bg-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-2xl rounded-br-none shadow-lg border border-emerald-200 cursor-pointer floating hover:bg-emerald-50 transition">
             ¿Tienes alguna pregunta? 💬
         </div>
-        <!-- Botón Circular con Personaje 3D -->
-        <button onclick="toggleChat()" class="bg-gradient-to-tr from-emerald-600 to-emerald-400 w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.5)] flex items-center justify-center hover:shadow-[0_10px_35px_rgba(16,185,129,0.8)] transition-all duration-300 transform hover:scale-110 border-2 border-white overflow-hidden p-1">
-            <img src="ecomingo.png" alt="EcoMingo 3D" class="w-full h-full object-contain rounded-full">
+        <button onclick="toggleChat()" class="bg-black w-16 h-16 rounded-full shadow-[0_10px_25px_rgba(16,185,129,0.55)] flex items-center justify-center hover:shadow-[0_10px_35px_rgba(16,185,129,0.85)] transition-all duration-300 transform hover:scale-110 border-2 border-emerald-400 overflow-hidden">
+            <img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110">
         </button>
     </div>
 
     <!-- Ventana del Chatbot EcoMingo -->
-    <div id="chatbot-container" class="fixed bottom-28 right-4 md:right-6 w-[340px] max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden z-50 h-[500px] max-h-[75vh]">
-        <!-- Cabecera EcoMingo -->
+    <div id="chatbot-container" class="fixed bottom-28 right-4 md:right-6 w-[340px] max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden z-50 h-[520px] max-h-[78vh]">
+        <!-- Cabecera EcoMingo (Usa ecomingo1.jpg) -->
         <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white p-4 flex justify-between items-center shadow-sm z-10 border-b border-emerald-400/30">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-inner overflow-hidden p-0.5">
-                    <img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain rounded-full">
+                <div class="w-11 h-11 bg-black rounded-full flex items-center justify-center shadow-inner overflow-hidden border border-emerald-300">
+                    <img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110">
                 </div>
                 <div>
                     <h3 class="font-bold text-base leading-tight">EcoMingo</h3>
@@ -696,12 +688,13 @@
         
         <!-- Área de Mensajes -->
         <div id="chat-messages" class="flex-1 p-4 overflow-y-auto bg-stone-50 flex flex-col gap-4 scroll-smooth">
-            <div class="flex gap-2">
-                <div class="w-8 h-8 rounded-full bg-white border border-emerald-200 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden">
-                    <img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain">
+            <!-- Tarjeta de Bienvenida con EcoMingo de Cuerpo Completo (Usa ecomingo.jpg) -->
+            <div class="bg-white border border-stone-200 shadow-sm rounded-2xl overflow-hidden">
+                <div class="bg-black flex justify-center items-center p-2">
+                    <img src="ecomingo.jpg" alt="EcoMingo Cuerpo Completo" class="h-40 object-contain">
                 </div>
-                <div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-4 rounded-2xl rounded-tl-none text-[14px] leading-relaxed w-full">
-                    ¡Hola! 🦩🌿 Soy <strong>EcoMingo</strong>, tu asistente virtual de EPS Eco Peñalver. Puedes escribirme el nombre de tu sector o elegir una opción:
+                <div class="p-4 text-stone-700 text-[14px] leading-relaxed">
+                    ¡Hola! 🦩🌿 Soy <strong>EcoMingo</strong>, tu asistente virtual de EPS Eco Peñalver. Escríbeme el nombre de tu sector o elige una opción:
                     <div class="mt-3">
                         <button onclick="quickReply('¿Cuándo pasa el camión por mi sector?')" class="chat-btn-quick"><i class="fa-solid fa-truck text-emerald-500 mr-1"></i> Rutas de recolección</button>
                         <button onclick="quickReply('¿Cómo pago o declaro el aseo urbano?')" class="chat-btn-quick"><i class="fa-solid fa-file-invoice text-emerald-500 mr-1"></i> Pago de Aseo (SAT)</button>
@@ -852,7 +845,6 @@
                 const lowerMsg = message.toLowerCase();
                 let reply = "";
 
-                // 1. Detección inteligente por sectores específicos
                 if (/(campo lindo|flamingo|boulevard|abeyyu|unefa)/i.test(lowerMsg)) {
                     reply = "🚚 Por ese sector el camión pasa los días <strong>Lunes en el turno de la mañana</strong>. Puedes ver el detalle completo en nuestro <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
@@ -874,7 +866,6 @@
                 else if (/(casco central|centro|mercado|plaza bolivar|plaza bolívar|comercio)/i.test(lowerMsg)) {
                     reply = "🚚 El Casco Central, Zona Comercial y Mercado Municipal cuentan con recolección continua durante casi toda la semana (mañana y tarde/noche), incluyendo los domingos. Revisa tu día exacto en el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a>.";
                 }
-                // 2. Temas institucionales y servicios
                 else if (/(quien eres|quién eres|ecomingo|como te llamas|cómo te llamas|tu nombre)/i.test(lowerMsg)) {
                     reply = "¡Soy <strong>EcoMingo</strong>! 🦩🌿 El asistente virtual de EPS Eco Peñalver C.A. Estoy aquí para ayudarte con rutas de aseo, ubicación, talleres ecológicos y cualquier duda sobre nuestro municipio.";
                 }
@@ -921,11 +912,10 @@
                     reply = "¡Siempre a la orden! 🌿 Juntos mantenemos a Puerto Píritu limpio y sustentable. Si necesitas algo más, aquí estaré.";
                 }
                 else {
-                    // Respuesta inteligente que siempre orienta al usuario sin decir "no sé"
                     reply = "¡Gracias por tu consulta! 🦩 Para brindarte la atención más precisa sobre ese tema, te invito a dejarnos tu mensaje en el <a href='#contacto' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Portal de Solicitudes</a> o escribirnos a <strong>atencionecopenalverca@gmail.com</strong>. También puedes consultar el <a href='#rutas' onclick='toggleChat()' class='text-emerald-600 font-bold underline'>Mapa de Rutas</a> si buscas horarios de recolección.";
                 }
 
-                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-white border border-emerald-200 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden"><img src="ecomingo.png" alt="EcoMingo" class="w-full h-full object-contain"></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
+                const botMsgHtml = `<div class="flex gap-2"><div class="w-8 h-8 rounded-full bg-black border border-emerald-400 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm overflow-hidden"><img src="ecomingo1.jpg" alt="EcoMingo" class="w-full h-full object-cover scale-110"></div><div class="bg-white border border-stone-200 shadow-sm text-stone-700 p-3.5 rounded-2xl rounded-tl-none text-[14px] leading-relaxed max-w-[85%]">${reply}</div></div>`;
                 chatBox.insertAdjacentHTML('beforeend', botMsgHtml);
                 chatBox.scrollTop = chatBox.scrollHeight;
             }, 900); 
